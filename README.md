@@ -37,6 +37,24 @@ npm run preview    # serve the production build on 0.0.0.0:5173
 
 Click **New World**. You are an *observer*: you do not command the four founders. You watch the valley live.
 
+### Running truly fullscreen (no browser chrome at all)
+
+PROJECT GENESIS ships as an installable PWA and supports the Fullscreen API:
+
+- **Desktop (Chrome/Edge)**: press `F11`, or click the `⛶` button in the top-right HUD / main menu.
+  This hides the tab strip, address bar and bookmarks — only the world remains. Install it via
+  `⋮ → Cast, save, and share → Install PROJECT GENESIS` (Chrome) for a permanent chromeless window.
+- **Android (Chrome)**: `⋮ → Add to Home screen` → open from the icon for a fullscreen standalone app.
+- **iPhone/iPad (Safari)**: `Share → Add to Home Screen`. Opening from the home-screen icon starts the
+  game in a standalone window with no Safari chrome (iOS blocks the Fullscreen API for arbitrary
+  elements, so "Add to Home Screen" is the supported chromeless route there — the `⛶` button may
+  silently do nothing on iPhone).
+- The production build registers a small service worker (`public/sw.js`) that caches the app shell,
+  so installed instances launch offline. It only runs in production builds.
+
+**Live hosting:** the repo auto-deploys to GitHub Pages on every push to `main`
+(`.github/workflows/deploy-pages.yml`). See https://armannia125-ship-it.github.io/SAO/
+
 ## The four founders
 
 Two men and two women (ages 24 / 22 / 23 / 21 — configurable in `WorldManager`), healthy adults,

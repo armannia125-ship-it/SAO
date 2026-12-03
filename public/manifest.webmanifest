@@ -1,0 +1,21 @@
+{
+  "name": "PROJECT GENESIS — Living World Simulation",
+  "short_name": "Genesis",
+  "description": "A self-running digital world: four founders survive, form families, and their descendants build a civilisation. You are the observer — you do not command them. 1 real hour = 10 world years.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#08131f",
+  "theme_color": "#08131f",
+  "lang": "en",
+  "categories": ["games", "simulation", "strategy"],
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
