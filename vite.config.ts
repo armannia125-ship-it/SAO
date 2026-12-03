@@ -1,6 +1,9 @@
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
+  // Relative asset paths so the static bundle works from any sub-path
+  // (GitHub Pages serves project sites from /<repo>/).
+  base: './',
   server: {
     host: '0.0.0.0',
     port: 5173,
