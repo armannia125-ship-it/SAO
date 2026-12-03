@@ -23,6 +23,7 @@ import { CharacterBrain } from './ai/CharacterBrain';
 import { PromptBuilder } from './ai/PromptBuilder';
 import { ActionValidator } from './ai/ActionValidator';
 import { DEFAULT_AI_SETTINGS, type AISettings } from './core/types';
+import { toggleFullscreen, bindFullscreenButton } from './ui/Fullscreen';
 import { Vector3, Viewport, Matrix } from '@babylonjs/core';
 
 const app = document.getElementById('app')!;
@@ -157,8 +158,24 @@ function buildUI(): void {
   settingsBtn.style.right = '46px';
   settingsBtn.textContent = '⚙';
   settingsBtn.title = 'Settings';
+  settingsBtn.setAttribute('aria-label', 'Toggle settings');
   settingsBtn.addEventListener('click', () => settingsPanel?.toggle());
   app.appendChild(settingsBtn);
+
+  const fullscreenBtn = document.createElement('button');
+  fullscreenBtn.className = 'panel-toggle';
+  fullscreenBtn.id = 'toggle-fullscreen';
+  fullscreenBtn.style.right = '78px';
+  fullscreenBtn.textContent = '⛶';
+  fullscreenBtn.setAttribute('aria-label', 'Toggle fullscreen');
+  fullscreenBtn.addEventListener('click', () => void toggleFullscreen());
+  bindFullscreenButton(fullscreenBtn);
+  app.appendChild(fullscreenBtn);
+
+  // Esc closes the settings panel (it has no other keyboard dismissal path).
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') settingsPanel?.close();
+  });
 
   // Selected-character quick card.
   const card = document.createElement('div');
@@ -347,3 +364,13 @@ async function init(): Promise<void> {
 }
 
 void init();
+
+/* PWA: register the shell service worker (production only) so the game can
+ * be installed and launched fullscreen with no browser chrome at all. */
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {
+      /* installability is a bonus — never break the game over it */
+    });
+  });
+}

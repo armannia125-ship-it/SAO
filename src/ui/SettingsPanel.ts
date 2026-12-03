@@ -27,14 +27,27 @@ export class SettingsPanel {
     this.root = document.createElement('div');
     this.root.id = 'panel-settings';
     this.root.className = 'panel hidden';
-    this.root.innerHTML = `<div class="panel-tabs"><button class="active">Settings</button></div><div class="panel-body"></div>`;
+    this.root.innerHTML = `<div class="panel-tabs"><button class="active">Settings</button><button class="panel-close" id="settings-close" title="Close (Esc)" aria-label="Close settings">✕</button></div><div class="panel-body"></div>`;
     parent.appendChild(this.root);
     this.body = this.root.querySelector('.panel-body')!;
+    this.root.querySelector('#settings-close')?.addEventListener('click', () => this.close());
     this.render();
   }
 
   toggle(): void {
     this.root.classList.toggle('hidden');
+  }
+
+  open(): void {
+    this.root.classList.remove('hidden');
+  }
+
+  close(): void {
+    this.root.classList.add('hidden');
+  }
+
+  isOpen(): boolean {
+    return !this.root.classList.contains('hidden');
   }
 
   private log(msg: string): void {
